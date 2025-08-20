@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طريقتي | إنشاء حساب جديد</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: "Tajawal", sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; }
+        body {
+            background: linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.85)),
+                        url("background.jpg") center/cover no-repeat fixed;
+            color: #fff; display: flex; justify-content: center; align-items: center;
+            padding: 20px;
+        }
+        .signup-container {
+            max-width: 500px; width: 100%; background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px); border-radius: 15px; padding: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.1);
+        }
+        .logo-header { text-align: center; margin-bottom: 25px; }
+        .logo-header img { width: 180px; margin-bottom: 10px; }
+        .logo-header h2 { font-size: 1.6rem; font-weight: 700; }
+        .logo-header p { color: rgba(255,255,255,.7); font-size: .9rem; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .input-group { margin-bottom: 18px; }
+        .input-group.full { grid-column: span 2; }
+        .input-group label { display: block; margin-bottom: 6px; font-weight: 500; }
+        .input-group input, .input-group select {
+            width: 100%; padding: 12px; background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.2); border-radius: 8px; color: #fff;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none; border-color: #3674B5; background: rgba(54,116,181,.2);
+        }
+
+                .terms-check {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .terms-check input {
+            margin-left: 10px;
+        }
+
+        .terms-check label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .terms-check a {
+            color: #3674B5;
+            text-decoration: none;
+        }
+
+        .signup-btn {
+            width: 100%; padding: 14px; background: #3674B5; border: none;
+            border-radius: 8px; color: #fff; font-size: 1.1rem; font-weight: 600;
+            cursor: pointer; transition: .3s;
+        }
+        .signup-btn:hover { background: #2c5f9e; }
+
+        .login-link { text-align: center; margin-top: 18px; font-size: .9rem; }
+        .login-link a { color: #3674B5; text-decoration: none; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="logo-header">
+            <img src="لوجو-removebg-preview.png" alt="شعار">
+            <h2>إنشاء حساب جديد</h2>
+            <p>انضم إلى منصة طريقتي وابدأ رحلتك</p>
+        </div>
+
+        <form id="signupForm">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="first-name">الاسم الأول</label>
+                    <input type="text" id="first-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="last-name">اسم العائلة</label>
+                    <input type="text" id="last-name" required>
+                </div>
+                <div class="input-group full">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="input-group full">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div class="input-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="input-group">
+                    <label for="gender">الجنس</label>
+                    <select id="gender">
+                        <option value="">اختر...</option>
+                        <option value="male">ذكر</option>
+                        <option value="female">أنثى</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="birthdate">تاريخ الميلاد</label>
+                    <input type="date" id="birthdate">
+                </div>
+            </div>
+
+                        <div class="terms-check">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">أوافق على <a href="#">الشروط والأحكام</a> و<a href="#">سياسة الخصوصية</a></label>
+            </div>
+
+            <button type="submit" class="signup-btn">إنشاء حساب</button>
+            <div class="login-link">
+                <p>لديك حساب؟ <a href="login.html">تسجيل الدخول</a></p>
+            </div>
+        </form>
+    </div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let user = document.getElementById("username").value.trim();
+  let pass = document.getElementById("password").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let first_name = document.getElementById("first-name").value.trim();
+  let last_name = document.getElementById("last-name").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let gender = document.getElementById("gender").value;
+  let birthdate = document.getElementById("birthdate").value;
+
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (!email.match(emailPattern)) {
+    alert("❌ البريد الإلكتروني غير صالح");
+    return;
+  }
+  if (pass.length < 6) {
+    alert("❌ كلمة المرور يجب أن تكون 6 أحرف على الأقل");
+    return;
+  }
+
+  let users = JSON.parse(localStorage.getItem("users") || "[]");
+  users.push({user, email, pass, first_name, last_name, phone, gender, birthdate});
+  localStorage.setItem("users", JSON.stringify(users));
+
+    let exists = users.some(u => u.email === email || u.user === user);
+  if (exists) {
+    alert("⚠️ هذه البيانات محفوظة من قبل، قم بتسجيل الدخول");
+    window.location.href = "login.html";
+    return;
+  }
+
+  alert("✅ تم إنشاء الحـساب بنجاح، قم بتسجيل الدخول الآن");
+  window.location.href = "login.html";
+});
+</script>
+</body>
+</html>
